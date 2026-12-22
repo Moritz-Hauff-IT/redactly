@@ -19,7 +19,7 @@ RUN pnpm -F @redactly/core build && pnpm -F @redactly/app build
 
 # ---------------------------------------------------------------------------
 
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 
 COPY --from=builder /repo/apps/app/build /usr/share/nginx/html
 COPY deploy/nginx/spa.conf /etc/nginx/conf.d/default.conf
